@@ -57,7 +57,58 @@ h1 {
   margin: 20px 0 12px;
 }
 
-h1 em { color: #a04270; }
+.dedication {
+  margin: 0 12px 14px;
+  color: #a04270;
+  font: italic clamp(20px, 4vw, 26px)/1.4 Georgia, serif;
+  text-wrap: balance;
+}
+
+.dedication::after {
+  content: "";
+  display: block;
+  width: 6em;
+  height: 5px;
+  margin: 2px auto 0;
+  border-bottom: 2px solid #daa4ba;
+  border-radius: 50%;
+  transform-origin: left;
+}
+
+.postage {
+  position: absolute;
+  right: 11px;
+  bottom: 7px;
+  width: clamp(28px, 6vw, 42px);
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  color: #9f5175;
+  background: repeating-linear-gradient(-45deg, #f9dfe9 0 3px, #fce9ef 3px 6px);
+  border: 3px dotted #fffaf5;
+  outline: 1px dashed #c696aa;
+  box-shadow: 1px 2px 3px #7d52743b;
+  font: 24px/1 Georgia, serif;
+  transform: rotate(9deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter[data-revealed="true"] .dedication::after {
+    animation: draw-underline 850ms ease-out 1.1s backwards;
+  }
+  .postage { animation: place-stamp 550ms ease-out 1.4s backwards; }
+}
+
+@keyframes draw-underline {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes place-stamp {
+  from { opacity: 0; transform: translateY(-12px) rotate(18deg) scale(1.2); }
+  to { opacity: 1; transform: rotate(9deg); }
+}
 p { margin: 0; color: #845475; font: 18px/1.6 "Nunito", sans-serif; }
 
 .letter[data-revealed="false"] .message { visibility: hidden; }

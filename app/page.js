@@ -27,9 +27,11 @@ export default function Home() {
             <Image src={kuromi} alt="Kuromi abraçando um coração rosa" sizes="(max-width: 500px) 50vw, 230px" preload />
             <span aria-hidden="true">♡</span>
           </div>
-          <h1 ref={title} tabIndex={-1}>Gaby e Dan <em>4ever</em></h1>
+          <h1 ref={title} tabIndex={-1}>Gaby e Dan</h1>
+          <p className="dedication">Meu lugar favorito é ao seu lado.</p>
           <p aria-hidden="true">( ˶ᵔ ᵕ ᵔ˶ ) ♡ (˶ᵔ ᵕ ᵔ˶ )</p>
         </div>
+        {revealed && <span className="postage" aria-hidden="true">♡</span>}
         <div className="wall">
           {!revealed && (
             <button type="button" onClick={() => setRevealed(true)}>

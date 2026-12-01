@@ -10,4 +10,4 @@ npm ci
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000) para ver “Gaby e Dan 4ever”.
+Abra [http://localhost:3000](http://localhost:3000) e clique em “revelar segredo” para ler a dedicatória de Gaby e Dan.
