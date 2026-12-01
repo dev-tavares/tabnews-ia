@@ -16,6 +16,11 @@ export default function Home() {
   return (
     <main>
       <article className="letter" data-revealed={revealed}>
+        {revealed && (
+          <div className="charms" aria-hidden="true">
+            <span>☾</span><span>✧</span><span>♡</span><span>✧</span>
+          </div>
+        )}
         <div className="message" aria-hidden={!revealed}>
           <div className="portrait">
             <span aria-hidden="true">✧</span>
@@ -32,6 +37,17 @@ export default function Home() {
             </button>
           )}
         </div>
+        {revealed && (
+          <div className="confetti" aria-hidden="true">
+            {["♡", "✧", "✿", "♡", "✧", "♡", "✿", "✧"].map((symbol, index) => (
+              <span key={index} style={{
+                left: `${8 + index * 12}%`,
+                animationDelay: `${index % 3 * 160}ms`,
+                "--drift": index % 2 ? "14px" : "-14px",
+              }}>{symbol}</span>
+            ))}
+          </div>
+        )}
       </article>
     </main>
   );

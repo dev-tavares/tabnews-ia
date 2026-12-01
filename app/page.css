@@ -151,3 +151,70 @@ p { margin: 0; color: #845475; font: 18px/1.6 "Nunito", sans-serif; }
   from { opacity: 1; }
   to { opacity: 0.55; }
 }
+
+.charms, .confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.charms span {
+  position: absolute;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  transform-origin: top center;
+  color: #a16a91;
+  font: 24px/1 Georgia, serif;
+}
+
+.charms span::before {
+  content: "";
+  height: var(--thread);
+  border-left: 1px dotted #bc95ae;
+}
+
+.charms span:nth-child(1) { left: 5%; --thread: 40px; }
+.charms span:nth-child(2) { left: 13%; --thread: 21px; font-size: 16px; }
+.charms span:nth-child(3) { right: 6%; --thread: 51px; color: #b9698f; }
+.charms span:nth-child(4) { right: 14%; --thread: 26px; font-size: 18px; }
+
+.confetti { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .charms span { animation: sway 5s ease-in-out infinite alternate; }
+  .charms span:nth-child(even) { animation-delay: -3s; }
+  .wall button span {
+    display: inline-block;
+    animation: heartbeat 3.5s ease-in-out infinite;
+  }
+
+  .confetti { display: block; }
+  .confetti span {
+    position: absolute;
+    top: 44%;
+    opacity: 0;
+    color: #bb6d97;
+    font: 22px/1 Georgia, serif;
+    animation: confetti-rise 1.9s ease-out;
+  }
+  .confetti span:nth-child(even) { color: #9065ad; }
+}
+
+@keyframes sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes heartbeat {
+  0%, 48%, 100% { transform: scale(1); }
+  24% { transform: scale(1.2); }
+}
+
+@keyframes confetti-rise {
+  0% { opacity: 0; transform: translateY(12px) scale(.65); }
+  20% { opacity: .85; }
+  100% { opacity: 0; transform: translate(var(--drift), -120px) rotate(20deg); }
+}
