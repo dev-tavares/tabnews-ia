@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #523453;
+  background-color: #f3e6ef;
+  background-image: repeating-linear-gradient(0deg, transparent 0 12px, #cda5c32e 12px 24px),
+    repeating-linear-gradient(90deg, transparent 0 12px, #cda5c32e 12px 24px);
+}
+
+main {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 42px 22px;
+}
+
+.letter {
+  position: relative;
+  width: min(100%, 590px);
+  padding: clamp(36px, 7vw, 60px) 12px 38px;
+  text-align: center;
+  background: #fffaf5;
+  border: 1px solid #d6b6cd;
+  border-radius: 8px;
+  outline: 1px dashed #cfadbf;
+  outline-offset: -11px;
+  box-shadow: 4px 5px 0 #f6e7f0, 5px 6px 0 #ccadc4, 0 14px 34px #70476723;
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: calc(50% - 40px);
+  width: 80px;
+  height: 25px;
+  transform: rotate(-5deg);
+  background: repeating-linear-gradient(45deg, #eeb7cba8 0 5px, #f5cddba8 5px 10px);
+}
+
+.portrait {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 2vw, 18px);
+  color: #b58ab5;
+  font-size: 28px;
+}
+
+.portrait img { width: min(50vw, 230px); height: auto; }
+.portrait span:last-child { align-self: flex-start; margin-top: 32px; color: #c4819f; transform: rotate(14deg); }
+
+h1 {
+  font: bold clamp(32px, 7vw, 58px)/1.1 "Baskervville", Georgia, serif;
+  letter-spacing: -0.05em;
+  margin: 20px 0 12px;
+}
+
+h1 em { color: #a04270; }
+p { margin: 0; color: #845475; font: 18px/1.6 "Nunito", sans-serif; }
