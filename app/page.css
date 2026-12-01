@@ -59,3 +59,95 @@ h1 {
 
 h1 em { color: #a04270; }
 p { margin: 0; color: #845475; font: 18px/1.6 "Nunito", sans-serif; }
+
+.letter[data-revealed="false"] .message { visibility: hidden; }
+
+.wall {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.wall::before,
+.wall::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  background-color: #d8badb;
+  background-image:
+    linear-gradient(#f7eaf4 2px, transparent 2px),
+    conic-gradient(from 90deg at 50% 50%, transparent 25%, #e4cbe5 0 50%, transparent 0 75%, #e4cbe5 0),
+    linear-gradient(to right, #f7eaf4 2px, transparent 2px);
+  background-size: 100% 30px, 72px 60px, 36px 100%;
+  transition: transform 700ms ease-in-out;
+}
+
+.wall::before { left: 0; }
+.wall::after { right: 0; background-position-x: right; }
+.letter[data-revealed="true"] .wall::before { transform: translateX(-101%); }
+.letter[data-revealed="true"] .wall::after { transform: translateX(101%); }
+
+.wall button {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  padding: 14px 25px;
+  cursor: pointer;
+  color: #653758;
+  background: #fffaf5;
+  border: 1px solid #b682a6;
+  border-radius: 24px;
+  box-shadow: 0 4px 0 #bd95b5;
+  font: bold 20px Georgia, serif;
+}
+
+.wall button span { color: #ab5079; }
+.wall button:hover { background: #fff0f7; }
+.wall button:focus-visible { outline: 3px solid #713c71; outline-offset: 4px; }
+.message h1:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wall::before, .wall::after { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter[data-revealed="true"] .message > * {
+    animation: reveal-note 900ms ease-out backwards;
+  }
+
+  .letter[data-revealed="true"] .portrait { animation-delay: 150ms; }
+  .letter[data-revealed="true"] h1 { animation-delay: 450ms; }
+  .letter[data-revealed="true"] p { animation-delay: 650ms; }
+
+  .letter[data-revealed="true"] .portrait img {
+    animation: kuromi-float 6s ease-in-out 1s infinite;
+  }
+
+  .letter[data-revealed="true"] .portrait span {
+    animation: soft-glow 4s ease-in-out 1s infinite alternate;
+  }
+
+  .letter[data-revealed="true"] .portrait span:last-child {
+    animation-delay: 2.5s;
+  }
+}
+
+@keyframes reveal-note {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kuromi-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes soft-glow {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
